@@ -27,10 +27,13 @@ final class RestfulWrapper
     /**
      * Selects, validates, and executes the request-method handler
      *
-     * @param Restful $controller RESTful controller selected for the current route
+     * @param Restful $controller RESTful controller selected for the current
+     * route
      * @param Request $request Current immutable HTTP request
-     * @throws MethodNotAllowedException If the controller has no public callable handler for the request method
-     * @throws \LogicException If the handler requires arguments or returns a value other than View or null
+     * @throws MethodNotAllowedException If the controller has no public
+     * callable handler for the request method
+     * @throws ControllerContractException If the handler requires arguments or
+     * returns a value other than View or null
      */
     public function __construct(Restful $controller, Request $request)
     {
@@ -49,7 +52,8 @@ final class RestfulWrapper
      * @param Restful $controller RESTful controller selected for the route
      * @param string $methodName HTTP method used as the handler name
      * @param array{0:Restful,1:string} $callback Candidate controller callback
-     * @throws MethodNotAllowedException If the candidate is absent or inaccessible
+     * @throws MethodNotAllowedException If the candidate is absent or
+     * inaccessible
      */
     private function validateMethod(
         Restful $controller,
@@ -70,16 +74,25 @@ final class RestfulWrapper
      *
      * @param Restful $controller RESTful controller selected for the route
      * @param string $methodName Validated controller handler name
-     * @throws \LogicException If the handler declares one or more required parameters
+     * @throws ControllerContractException If the handler declares one or more
+     * required parameters
      */
     private function validateNumberOfArguments(
         Restful $controller,
         string $methodName
     ): void
     {
-        $method = new \ReflectionMethod($controller, $methodName);
+        try {
+            $method = new \ReflectionMethod($controller, $methodName);
+        } catch (\ReflectionException $error) {
+            throw new ControllerContractException(
+                'Cannot reflect controller handler: ' . $methodName,
+                0,
+                $error
+            );
+        }
         if ($method->getNumberOfRequiredParameters() > 0) {
-            throw new \LogicException(
+            throw new ControllerContractException(
                 $controller::class."::".$methodName."() must not require arguments"
             );
         }
@@ -91,7 +104,8 @@ final class RestfulWrapper
      * @param Restful $controller RESTful controller selected for the route
      * @param string $methodName Executed controller handler name
      * @param mixed $result Value returned by the handler
-     * @throws \LogicException If the result is neither View nor null
+     * @throws ControllerContractException If the result is neither View nor
+     * null
      */
     private function validateResult(
         Restful $controller,
@@ -100,7 +114,7 @@ final class RestfulWrapper
     ): void
     {
         if ($result !== null && !$result instanceof View) {
-            throw new \LogicException(
+            throw new ControllerContractException(
                 $controller::class."::".$methodName.
                 "() must return View or null"
             );
