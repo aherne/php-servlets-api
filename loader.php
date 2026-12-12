@@ -1,4 +1,5 @@
 <?php
+
 require("src/Attributes.php");
 require("src/FrontController.php");
 require("src/EventType.php");

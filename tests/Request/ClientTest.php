@@ -18,7 +18,9 @@ class ClientTest
 
     public function getName()
     {
-        return new Strings($this->object->getName())->assertEquals("client.local");
+        return new Strings(
+            $this->object->getName()
+        )->assertEquals("client.local");
     }
 
     public function getIP()

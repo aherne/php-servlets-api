@@ -2,7 +2,14 @@
     "name": "lucinda/mvc",
     "type": "library",
     "description": "Ultra high-performance API for handling requests into responses via MVC pattern in PHP applications",
-    "keywords": ["mvc","servlets","event listeners","view resolvers", "STDOUT", "event handling"],
+    "keywords": [
+        "mvc",
+        "servlets",
+        "event listeners",
+        "view resolvers",
+        "STDOUT",
+        "event handling"
+    ],
     "homepage": "https://github.com/aherne/php-servlets-api",
     "license": "MIT",
     "require": {
@@ -11,13 +18,14 @@
         "lucinda/abstract_mvc": "^3.0"
     },
     "require-dev": {
-    	"lucinda/unit-testing": "^2.0"
+        "lucinda/unit-testing": "^2.0"
     },
     "autoload": {
-    	"psr-4": {
-        	"Lucinda\\STDOUT\\": "src/",
-                "Test\\Lucinda\\STDOUT\\": "tests/"
-    	}
+        "psr-4": {
+            "Lucinda\\STDOUT\\": "src/",
+            "Test\\Lucinda\\STDOUT\\": "tests/",
+            "Test\\Lucinda\\STDOUT\\Support\\": "tests_support/"
+        }
     },
     "authors": [
         {

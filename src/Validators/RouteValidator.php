@@ -2,10 +2,11 @@
 
 namespace Lucinda\STDOUT\Validators;
 
+use Lucinda\STDOUT\Exceptions\Validators\ValidationFailedException;
 use Lucinda\STDOUT\Request;
 use Lucinda\STDOUT\Application;
-use Lucinda\STDOUT\PathNotFoundException;
-use Lucinda\STDOUT\MethodNotAllowedException;
+use Lucinda\STDOUT\Exceptions\PathNotFoundException;
+use Lucinda\STDOUT\Exceptions\MethodNotAllowedException;
 
 /**
  * Matches an HTTP request to a configured route and validates its parameters
@@ -28,12 +29,12 @@ final class RouteValidator
     /**
      * @var array<string,string> Raw values extracted from route placeholders
      */
-    private array $pathParameters=[];
+    private array $pathParameters = [];
 
     /**
      * @var array<string,mixed> Successful parameter validation results
      */
-    private array $validParameters=[];
+    private array $validParameters = [];
 
     /**
      * Matches the route and validates its method and parameter constraints
@@ -41,8 +42,10 @@ final class RouteValidator
      * @param Application $application Parsed route configuration
      * @param Request $request Current immutable HTTP request
      * @throws PathNotFoundException If no route matches the request path
-     * @throws MethodNotAllowedException If the matched route rejects the request method
-     * @throws ValidationFailedException If a mandatory parameter is absent or validation returns null
+     * @throws MethodNotAllowedException If the matched route rejects the
+     * request method
+     * @throws ValidationFailedException If a mandatory parameter is absent or
+     * validation returns null
      */
     public function __construct(Application $application, Request $request)
     {
@@ -61,29 +64,39 @@ final class RouteValidator
      * @param Request $request Current immutable HTTP request
      * @throws PathNotFoundException If no exact or parameterized route matches
      */
-    private function validateUrl(Application $application, Request $request): void
-    {
+    private function validateUrl(
+        Application $application,
+        Request $request
+    ): void {
         $url = $request->getURI()->getPage();
-        if ($url=="") {
+        if ($url == "") {
             $url = $application->getApplicationInfo()->getDefaultRoute();
         }
-        if ($application->getRoutes($url)===null) {
+        if ($application->getRoutes($url) === null) {
             $matchFound = false;
             $routes = $application->getAllRoutes();
             foreach ($routes as $route) {
                 if (str_contains($route->getID(), "(")) {
                     $matches = [];
-                    preg_match_all("/(\(([^)]+)\))/", $route->getID(), $matches);
+                    preg_match_all(
+                        "/(\(([^)]+)\))/",
+                        $route->getID(),
+                        $matches
+                    );
                     $names = $matches[2];
-                    $pattern = "/^".str_replace($matches[1], "([^\/]+)", str_replace("/", "\/", $route->getID()))."$/";
+                    $pattern = "/^" . str_replace(
+                        $matches[1],
+                        "([^\/]+)",
+                        str_replace("/", "\/", $route->getID())
+                    ) . "$/";
                     $results = [];
-                    if (preg_match_all($pattern, $url, $results)==1) {
+                    if (preg_match_all($pattern, $url, $results) == 1) {
                         $parameters = [];
-                        foreach ($results as $i=>$item) {
-                            if ($i==0) {
+                        foreach ($results as $i => $item) {
+                            if ($i == 0) {
                                 continue;
                             }
-                            $parameters[$names[$i-1]]=$item[0];
+                            $parameters[$names[$i - 1]] = $item[0];
                         }
                         $this->pathParameters = $parameters;
                         $url = $route->getID();
@@ -93,7 +106,10 @@ final class RouteValidator
                 }
             }
             if (!$matchFound) {
-                throw new PathNotFoundException("Route could not be matched to routes.route tag @ XML: ".$url);
+                throw new PathNotFoundException(
+                    "Route could not be matched to routes.route tag @ " .
+                        "XML: " . $url
+                );
             }
         }
         $this->url = $url;
@@ -104,13 +120,24 @@ final class RouteValidator
      *
      * @param Application $application Parsed route configuration
      * @param Request $request Current immutable HTTP request
-     * @throws MethodNotAllowedException If the configured method differs from the request method
+     * @throws MethodNotAllowedException If the configured method differs from
+     * the request method
      */
-    private function validateRequestMethod(Application $application, Request $request): void
-    {
-        $validRequestMethod = $application->getRoutes($this->url)->getValidRequestMethod();
-        if ($validRequestMethod && ($validRequestMethod->value != $request->getMethod()->value)) {
-            throw new MethodNotAllowedException("Route allows only request method: ".$validRequestMethod->value);
+    private function validateRequestMethod(
+        Application $application,
+        Request $request
+    ): void {
+        $validRequestMethod = $application->getRoutes(
+            $this->url
+        )->getValidRequestMethod();
+        if (
+            $validRequestMethod
+                && ($validRequestMethod->value != $request->getMethod()->value)
+        ) {
+            throw new MethodNotAllowedException(
+                "Route allows only request method: "
+                    . $validRequestMethod->value
+            );
         }
     }
 
@@ -119,22 +146,28 @@ final class RouteValidator
      *
      * @param Application $application Parsed route configuration
      * @param Request $request Current immutable HTTP request
-     * @throws ValidationFailedException If a mandatory value is absent or a validator returns null
-     * @throws \Throwable If a configured validator cannot be constructed or executed
+     * @throws ValidationFailedException If a mandatory value is absent or a
+     * validator returns null
+     * @throws \Throwable If a configured validator cannot be constructed or
+     * executed
      */
-    private function validateParameters(Application $application, Request $request): void
-    {
+    private function validateParameters(
+        Application $application,
+        Request $request
+    ): void {
         // get request parameters
         $parameters = $request->parameters();
-        foreach ($this->pathParameters as $k=>$v) {
+        foreach ($this->pathParameters as $k => $v) {
             $parameters[$k] = $v;
         }
 
         $validators = $application->getRoutes($this->url)->getValidParameters();
-        foreach ($validators as $parameterName=>$class) {
+        foreach ($validators as $parameterName => $class) {
             if (!isset($parameters[$parameterName])) {
                 if ($class->isMandatory()) {
-                    throw new ValidationFailedException("Parameter has no value: ".$parameterName);
+                    throw new ValidationFailedException(
+                        "Parameter has no value: " . $parameterName
+                    );
                 } else {
                     continue;
                 }
@@ -143,8 +176,10 @@ final class RouteValidator
             $className = $class->getValidator();
             $object = new $className();
             $result = $object->validate($parameters[$parameterName]);
-            if ($result===null) {
-                throw new ValidationFailedException("Parameter failed validation: ".$parameterName);
+            if ($result === null) {
+                throw new ValidationFailedException(
+                    "Parameter failed validation: " . $parameterName
+                );
             }
             $this->validParameters[$parameterName] = $result;
         }
@@ -153,7 +188,8 @@ final class RouteValidator
     /**
      * Gets the matched route identifier
      *
-     * @return string Exact configured route ID, including any placeholder syntax
+     * @return string Exact configured route ID, including any placeholder
+     * syntax
      */
     public function getUrl(): string
     {

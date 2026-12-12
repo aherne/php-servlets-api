@@ -6,6 +6,7 @@ use Lucinda\STDOUT\XmlTags\RouteInfo\Parameter;
 use Lucinda\UnitTest\Validator\Booleans;
 use Lucinda\UnitTest\Validator\Strings;
 use Test\Lucinda\STDOUT\Support\TestHelper;
+use Test\Lucinda\STDOUT\Support\RouteValidators\PositiveIntegerValidator;
 
 class ParameterTest
 {
@@ -15,7 +16,9 @@ class ParameterTest
     {
         $this->object = new Parameter(
             TestHelper::element(
-                '<parameter name="page" validator="Test\Lucinda\STDOUT\Support\RouteValidators\PositiveIntegerValidator" mandatory="0"/>'
+                '<parameter name="page" validator="Test\Lucinda\STD' .
+                    'OUT\Support\RouteValidators\PositiveIntegerValidat' .
+                    'or" mandatory="0"/>'
             )
         );
     }
@@ -28,7 +31,7 @@ class ParameterTest
     public function getValidator()
     {
         return new Strings($this->object->getValidator())->assertEquals(
-            \Test\Lucinda\STDOUT\Support\RouteValidators\PositiveIntegerValidator::class
+            PositiveIntegerValidator::class
         );
     }
 

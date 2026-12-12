@@ -4,7 +4,7 @@ namespace Lucinda\STDOUT\XmlTags;
 
 use Lucinda\MVC\XmlTags\RouteInfo as AbstractRouteInfo;
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 use Lucinda\STDOUT\XmlTags\RouteInfo\Parameter;
 use Lucinda\STDOUT\Request\Method;
 
@@ -22,7 +22,10 @@ final class RouteInfo extends AbstractRouteInfo
     private ?Method $requestMethod = null;
 
     /**
-     * @var array<string,Parameter> Parameter validation rules keyed by parameter name
+     * Validated route or request input values indexed by parameter name
+     *
+     * @var array<string, Parameter> Parameter validation rules keyed by
+     * parameter name
      */
     private array $parameters = [];
 
@@ -54,14 +57,17 @@ final class RouteInfo extends AbstractRouteInfo
         if ($case = Method::tryFrom(strtoupper($attributes["method"]))) {
             $this->requestMethod = $case;
         } else {
-            throw new Exception("Invalid request method: ".$attributes["method"]);
+            throw new Exception(
+                "Invalid request method: " . $attributes["method"]
+            );
         }
     }
 
     /**
      * Gets the request method accepted by this route
      *
-     * @return Method|null Required method, or null when every method is accepted
+     * @return Method | null Required method, or null when every method is
+     * accepted
      */
     public function getValidRequestMethod(): ?Method
     {

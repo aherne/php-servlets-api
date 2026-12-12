@@ -4,7 +4,7 @@ namespace Lucinda\STDOUT\XmlTags;
 
 use Lucinda\MVC\XmlTags\ResolverInfo as AbstractResolverInfo;
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 
 /**
  * Extends MVC resolver metadata with HTTP representation information
@@ -47,7 +47,9 @@ final class ResolverInfo extends AbstractResolverInfo
     private function setContentType(array $attributes): void
     {
         if (empty($attributes["content_type"])) {
-            throw new Exception("Attribute 'content_type' is mandatory for 'resolver' tag");
+            throw new Exception(
+                "Attribute 'content_type' is mandatory for 'resolver' tag"
+            );
         }
         $this->contentType = $attributes["content_type"];
     }
@@ -69,7 +71,7 @@ final class ResolverInfo extends AbstractResolverInfo
      */
     private function setCharacterEncoding(array $attributes): void
     {
-        $this->characterEncoding = $attributes["charset"]??"";
+        $this->characterEncoding = $attributes["charset"] ?? "";
     }
 
     /**

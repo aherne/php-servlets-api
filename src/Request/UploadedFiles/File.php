@@ -2,6 +2,8 @@
 
 namespace Lucinda\STDOUT\Request\UploadedFiles;
 
+use Lucinda\STDOUT\Exceptions\Request\UploadedFiles\Exception;
+
 /**
  * Represents one successfully received multipart upload
  *
@@ -36,8 +38,10 @@ final class File
      */
     public function __construct(array $values)
     {
-        if ($values['error']!=0) {
-            throw new Exception($this->getErrorMessage($values['error'], $values['name']));
+        if ($values['error'] != 0) {
+            throw new Exception(
+                $this->getErrorMessage($values['error'], $values['name'])
+            );
         }
 
         $this->setName($values['name']);
@@ -56,13 +60,20 @@ final class File
     private function getErrorMessage(int $errorCode, string $fileName): string
     {
         return match ($errorCode) {
-            UPLOAD_ERR_INI_SIZE => "The uploaded file exceeds the upload_max_filesize directive in php.ini: " . $fileName,
-            UPLOAD_ERR_FORM_SIZE => "The uploaded file exceeds the MAX_FILE_SIZE directive that was specified in the HTML form: " . $fileName,
-            UPLOAD_ERR_PARTIAL => "The uploaded file was only partially uploaded: " . $fileName,
+            UPLOAD_ERR_INI_SIZE => "The uploaded file exceeds the " .
+                "upload_max_filesize directive in " .
+                "php.ini: " . $fileName,
+            UPLOAD_ERR_FORM_SIZE => "The uploaded file exceeds the " .
+                "MAX_FILE_SIZE directive that was " .
+                "specified in the HTML form: " . $fileName,
+            UPLOAD_ERR_PARTIAL => "The uploaded file was only partially " .
+                "uploaded: " . $fileName,
             UPLOAD_ERR_NO_FILE => "No file was uploaded!",
             UPLOAD_ERR_NO_TMP_DIR => "Missing a temporary folder!",
-            UPLOAD_ERR_CANT_WRITE => "Failed to write file to disk: " . $fileName,
-            UPLOAD_ERR_EXTENSION => "A PHP extension stopped the file upload: " . $fileName,
+            UPLOAD_ERR_CANT_WRITE => "Failed to write file to disk: "
+                . $fileName,
+            UPLOAD_ERR_EXTENSION => "A PHP extension stopped the file " .
+                "upload: " . $fileName,
             default => "Unknown error!",
         };
     }

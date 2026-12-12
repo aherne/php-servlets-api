@@ -3,7 +3,7 @@
 namespace Lucinda\STDOUT\XmlTags\RouteInfo;
 
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 use Lucinda\STDOUT\Validators\ParameterValidator;
 
 /**
@@ -21,7 +21,10 @@ final class Parameter
     private string $name;
 
     /**
-     * @var class-string<ParameterValidator> Validator instantiated for matching requests
+     * Validator converting the configured route parameter type
+     *
+     * @var class-string<ParameterValidator> Validator instantiated for matching
+     * requests
      */
     private string $validator;
 
@@ -53,7 +56,9 @@ final class Parameter
     private function setName(array $attributes): void
     {
         if (empty($attributes["name"])) {
-            throw new Exception("Attribute 'name' is mandatory for 'parameter' tag");
+            throw new Exception(
+                "Attribute 'name' is mandatory for 'parameter' tag"
+            );
         }
         $this->name = $attributes["name"];
     }
@@ -72,15 +77,23 @@ final class Parameter
      * Validates and stores the parameter validator class
      *
      * @param array<string,string> $attributes Parameter attributes
-     * @throws Exception If `validator` is absent or does not implement ParameterValidator
+     * @throws Exception If `validator` is absent or does not implement
+     * ParameterValidator
      */
     private function setValidator(array $attributes): void
     {
         if (empty($attributes["validator"])) {
-            throw new Exception("Attribute 'validator' is mandatory for 'parameter' tag");
+            throw new Exception(
+                "Attribute 'validator' is mandatory for 'parameter' tag"
+            );
         }
-        if (!is_subclass_of($attributes["validator"], ParameterValidator::class)) {
-            throw new Exception("Attribute 'validator' must point to a child of: ".ParameterValidator::class);
+        if (
+            !is_subclass_of($attributes["validator"], ParameterValidator::class)
+        ) {
+            throw new Exception(
+                "Attribute 'validator' must point to a child of: "
+                    . ParameterValidator::class
+            );
         }
         $this->validator = $attributes["validator"];
     }
@@ -88,7 +101,8 @@ final class Parameter
     /**
      * Gets the configured validator class
      *
-     * @return class-string<ParameterValidator> Autoloadable validator class name
+     * @return class-string<ParameterValidator> Autoloadable validator class
+     * name
      */
     public function getValidator(): string
     {
@@ -102,7 +116,9 @@ final class Parameter
      */
     private function setMandatory(array $attributes): void
     {
-        if (isset($attributes["mandatory"]) && $attributes["mandatory"]==="0") {
+        if (
+            isset($attributes["mandatory"]) && $attributes["mandatory"] === "0"
+        ) {
             $this->isMandatory = false;
         }
     }

@@ -20,7 +20,8 @@ final class ContentTypeDetector
     /**
      * Builds a content type from resolver metadata
      *
-     * @param ResolverInfo $resolverInfo Resolver selected for the response format
+     * @param ResolverInfo $resolverInfo Resolver selected for the response
+     * format
      */
     public function __construct(ResolverInfo $resolverInfo)
     {
@@ -30,12 +31,14 @@ final class ContentTypeDetector
     /**
      * Combines the configured media type and optional character encoding
      *
-     * @param ResolverInfo $resolverInfo Resolver selected for the response format
+     * @param ResolverInfo $resolverInfo Resolver selected for the response
+     * format
      */
     private function setContentType(ResolverInfo $resolverInfo): void
     {
         $charset = $resolverInfo->getCharacterEncoding();
-        $this->contentType = $resolverInfo->getContentType().($charset ? "; charset=".$charset : "");
+        $this->contentType = $resolverInfo->getContentType()
+            . ($charset ? "; charset=" . $charset : "");
     }
 
     /**

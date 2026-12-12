@@ -2,13 +2,14 @@
 
 namespace Lucinda\STDOUT;
 
+use Lucinda\STDOUT\Exceptions\Request\UploadedFiles\Exception;
 use Lucinda\STDOUT\Request\Client;
 use Lucinda\STDOUT\Request\Method;
 use Lucinda\STDOUT\Request\Protocol;
 use Lucinda\STDOUT\Request\Server;
 use Lucinda\STDOUT\Request\URI;
 use Lucinda\STDOUT\Request\UploadedFiles;
-use Lucinda\MVC\ConfigurationException;
+use Lucinda\MVC\Exceptions\ConfigurationException;
 use Lucinda\MVC\Facet;
 
 /**
@@ -54,17 +55,26 @@ final class Request implements Facet
     private Protocol $protocol;
 
     /**
-     * @var array<string,string> Normalized request headers keyed by canonicalized name
+     * Header values indexed by name
+     *
+     * @var array<string, string> Normalized request headers keyed by
+     * canonicalized name
      */
     private array $headers = array();
 
     /**
-     * @var array<string,mixed> Parameters selected according to the request method
+     * Validated route or request input values indexed by parameter name
+     *
+     * @var array<string, mixed> Parameters selected according to the request
+     * method
      */
     private array $parameters = array();
 
     /**
-     * @var array<string,mixed> Uploaded File objects preserving the form field hierarchy
+     * Uploaded-file metadata indexed by request parameter name
+     *
+     * @var array<string, mixed> Uploaded File objects preserving the form field
+     * hierarchy
      */
     private array $uploadedFiles = array();
 
@@ -72,7 +82,7 @@ final class Request implements Facet
      * Captures and validates all supported request information
      *
      * @throws ConfigurationException If REQUEST_URI is unavailable
-     * @throws UploadedFiles\Exception If PHP reports an upload error
+     * @throws Exception If PHP reports an upload error
      * @throws \TypeError If REQUEST_METHOD is not represented by Request\Method
      */
     public function __construct()
@@ -129,7 +139,8 @@ final class Request implements Facet
     /**
      * Gets the server endpoint that received the request
      *
-     * @return Server Captured host, address, port, administrator, and software values
+     * @return Server Captured host, address, port, administrator, and software
+     * values
      */
     public function getServer(): Server
     {
@@ -182,10 +193,12 @@ final class Request implements Facet
      *
      * Header lookup is case-sensitive against the canonicalized stored names.
      *
-     * @param string $name Canonicalized header name, or an empty string for all headers
-     * @return string|array<string,string>|null All headers, the selected value, or null when absent
+     * @param string $name Canonicalized header name, or an empty string for all
+     * headers
+     * @return string | array<string, string>|null All headers, the selected
+     * value, or null when absent
      */
-    public function headers(string $name=""): string|array|null
+    public function headers(string $name = ""): string|array|null
     {
         if (!$name) {
             return $this->headers;
@@ -224,10 +237,11 @@ final class Request implements Facet
     /**
      * Gets all request parameters or one named parameter
      *
-     * @param string $name Parameter name, or an empty string for the complete map
+     * @param string $name Parameter name, or an empty string for the complete
+     * map
      * @return mixed Complete parameter map, selected value, or null when absent
      */
-    public function parameters(string $name=""): mixed
+    public function parameters(string $name = ""): mixed
     {
         if (!$name) {
             return $this->parameters;
@@ -243,7 +257,7 @@ final class Request implements Facet
      * retained in the resulting array.
      *
      * @param array<string,mixed> $files Snapshot of $_FILES
-     * @throws UploadedFiles\Exception If PHP reports an upload error
+     * @throws Exception If PHP reports an upload error
      */
     private function setUploadedFiles(array $files): void
     {
@@ -254,10 +268,12 @@ final class Request implements Facet
     /**
      * Gets all uploaded files or one named upload field
      *
-     * @param string $name Upload field name, or an empty string for the complete tree
-     * @return mixed Complete upload tree, selected File or subtree, or null when absent
+     * @param string $name Upload field name, or an empty string for the
+     * complete tree
+     * @return mixed Complete upload tree, selected File or subtree, or null
+     * when absent
      */
-    public function uploadedFiles(string $name=""): mixed
+    public function uploadedFiles(string $name = ""): mixed
     {
         if (!$name) {
             return $this->uploadedFiles;
@@ -294,7 +310,9 @@ final class Request implements Facet
      */
     private function setProtocol(array $server): void
     {
-        $this->protocol = Protocol::tryFrom(!empty($server['HTTPS']) ? "https" : "http");
+        $this->protocol = Protocol::tryFrom(
+            !empty($server['HTTPS']) ? "https" : "http"
+        );
     }
 
     /**

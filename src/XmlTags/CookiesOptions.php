@@ -3,7 +3,7 @@
 namespace Lucinda\STDOUT\XmlTags;
 
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 
 /**
  * Parses default cookie attributes from the XML `cookies` element
@@ -14,6 +14,9 @@ use Lucinda\MVC\XmlReader\Exception;
  */
 final class CookiesOptions
 {
+    /**
+     * SameSite policy selected for the session or response cookie
+     */
     private ?string $sameSite = null;
 
     /**
@@ -55,10 +58,10 @@ final class CookiesOptions
     private function setStringOptions(array $info): void
     {
         $options = [
-            "path"=>"path",
-            "domain"=>"domain"
+            "path" => "path",
+            "domain" => "domain"
         ];
-        foreach ($options as $field=>$column) {
+        foreach ($options as $field => $column) {
             if (isset($info[$column])) {
                 $this->$field = $info[$column];
             }
@@ -74,13 +77,15 @@ final class CookiesOptions
     private function setBooleanOptions(array $info): void
     {
         $options = [
-            "isSecuredByHTTPS"=>"https_only",
-            "isSecuredByHTTPheaders"=>"headers_only"
+            "isSecuredByHTTPS" => "https_only",
+            "isSecuredByHTTPheaders" => "headers_only"
         ];
-        foreach ($options as $field=>$column) {
+        foreach ($options as $field => $column) {
             if (isset($info[$column])) {
-                if ($info[$column]!=1 && $info[$column]!=0) {
-                    throw new Exception("Field ".$column." can only have 1 or 0 value");
+                if ($info[$column] != 1 && $info[$column] != 0) {
+                    throw new Exception(
+                        "Field " . $column . " can only have 1 or 0 value"
+                    );
                 }
                 $this->$field = (bool) $info[$column];
             }
@@ -127,7 +132,8 @@ final class CookiesOptions
         return $this->isSecuredByHTTPheaders;
     }
     /**
-     * Parses the optional SameSite policy without depending on the security API.
+     * Parses the optional SameSite policy without depending on the security
+     * API.
      *
      * @param array<string,string> $info XML attributes
      * @throws Exception If the policy is unsupported
@@ -145,10 +151,12 @@ final class CookiesOptions
 
     /**
      * Gets the configured SameSite policy, or null when omitted.
+     *
+     * @return ?string SameSite policy selected for the session or response
+     * cookie
      */
     public function getSameSite(): ?string
     {
         return $this->sameSite;
     }
-
 }

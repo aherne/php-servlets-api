@@ -70,9 +70,21 @@ class UploadedFilesTest
         $result = (new UploadedFiles($files))->toArray();
 
         return [
-            (new Objects($result["a"]))->assertInstanceOf(\Lucinda\STDOUT\Request\UploadedFiles\File::class),
-            (new Objects($result["b"][1]))->assertInstanceOf(\Lucinda\STDOUT\Request\UploadedFiles\File::class),
-            (new Objects($result["d"]["e"]["f"]))->assertInstanceOf(\Lucinda\STDOUT\Request\UploadedFiles\File::class),
+            (new Objects(
+                $result["a"]
+            ))->assertInstanceOf(
+                \Lucinda\STDOUT\Request\UploadedFiles\File::class
+            ),
+            (new Objects(
+                $result["b"][1]
+            ))->assertInstanceOf(
+                \Lucinda\STDOUT\Request\UploadedFiles\File::class
+            ),
+            (new Objects(
+                $result["d"]["e"]["f"]
+            ))->assertInstanceOf(
+                \Lucinda\STDOUT\Request\UploadedFiles\File::class
+            ),
         ];
     }
 }

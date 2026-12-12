@@ -34,7 +34,8 @@ final class Server
     /**
      * Captures server values from a $_SERVER snapshot
      *
-     * @param array<string,mixed> $server Server values containing required SERVER_* entries
+     * @param array<string, mixed> $server Server values containing required
+     * SERVER_* entries
      */
     public function __construct(array $server)
     {

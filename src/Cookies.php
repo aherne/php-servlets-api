@@ -22,7 +22,8 @@ final class Cookies implements Facet
     /**
      * Creates a cookie facade with optional XML defaults
      *
-     * @param CookiesOptions|null $options Defaults used for subsequent cookie writes
+     * @param CookiesOptions | null $options Defaults used for subsequent cookie
+     * writes
      */
     public function __construct(?CookiesOptions $options = null)
     {
@@ -38,7 +39,11 @@ final class Cookies implements Facet
      */
     public function set(string $key, mixed $value, int $expirationTime): void
     {
-        setcookie($key, $value, $this->getCookieParameters(time()+$expirationTime));
+        setcookie(
+            $key,
+            $value,
+            $this->getCookieParameters(time() + $expirationTime)
+        );
         $_COOKIE[$key] = $value;
     }
 
@@ -71,13 +76,16 @@ final class Cookies implements Facet
      */
     public function remove(string $key): void
     {
-        setcookie($key, "", $this->getCookieParameters(time()-3600));
+        setcookie($key, "", $this->getCookieParameters(time() - 3600));
         unset($_COOKIE[$key]);
     }
     /**
      * Shares cookie scope and attributes between creation and deletion.
      *
-     * @return array<string,int|string|bool>
+     * @return array<string, int | string | bool> Default options applied when
+     * registering response cookies
+     * @param int $expires Cookie expiry expressed as Unix seconds; zero selects
+     * a session cookie
      */
     private function getCookieParameters(int $expires): array
     {
@@ -93,5 +101,4 @@ final class Cookies implements Facet
         }
         return $parameters;
     }
-
 }

@@ -1,4 +1,5 @@
 <?php
+
 namespace Test\Lucinda\STDOUT;
 
 use Lucinda\UnitTest\Validator\Arrays;
@@ -16,7 +17,9 @@ class ApplicationTest
 
     public function getSessionOptions()
     {
-        return new Objects($this->object->getSessionOptions())->assertInstanceOf(
+        return new Objects(
+            $this->object->getSessionOptions()
+        )->assertInstanceOf(
             \Lucinda\STDOUT\XmlTags\SessionOptions::class
         );
     }

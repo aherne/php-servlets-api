@@ -18,7 +18,9 @@ class ServerTest
 
     public function getName()
     {
-        return new Strings($this->object->getName())->assertEquals("www.documentation.local");
+        return new Strings(
+            $this->object->getName()
+        )->assertEquals("www.documentation.local");
     }
 
     public function getIP()
@@ -33,11 +35,15 @@ class ServerTest
 
     public function getEmail()
     {
-        return new Strings($this->object->getEmail())->assertEquals("admin@test.local");
+        return new Strings(
+            $this->object->getEmail()
+        )->assertEquals("admin@test.local");
     }
 
     public function getSoftware()
     {
-        return new Strings($this->object->getSoftware())->assertEquals("PHP Built-In Server");
+        return new Strings(
+            $this->object->getSoftware()
+        )->assertEquals("PHP Built-In Server");
     }
 }

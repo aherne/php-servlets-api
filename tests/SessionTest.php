@@ -1,4 +1,5 @@
 <?php
+
 namespace Test\Lucinda\STDOUT;
 
 use Lucinda\UnitTest\Validator\Booleans;
@@ -13,7 +14,9 @@ class SessionTest
     public function __construct()
     {
         TestHelper::resetSessionState();
-        $this->object = new \Lucinda\STDOUT\Session(TestHelper::application()->getSessionOptions());
+        $this->object = new \Lucinda\STDOUT\Session(
+            TestHelper::application()->getSessionOptions()
+        );
     }
 
     public function start()
@@ -67,11 +70,10 @@ class SessionTest
 
     public function cookie()
     {
-        return new Objects($this->object->cookie())->assertInstanceOf(\Lucinda\STDOUT\Session\Cookie::class);
+        return new Objects(
+            $this->object->cookie()
+        )->assertInstanceOf(\Lucinda\STDOUT\Session\Cookie::class);
     }
-    /**
-     * Checks that clearing removes all entries while retaining a usable session
-     */
     public function clear()
     {
         if (!$this->object->isStarted()) {
@@ -83,15 +85,21 @@ class SessionTest
         $this->object->clear();
 
         $results = [
-            new Booleans($_SESSION === [])->assertTrue("All session entries are removed"),
-            new Booleans($this->object->isStarted())->assertTrue("Session remains active"),
-            new Strings($this->object->cookie()->getID())->assertEquals($sessionID, "Session ID remains unchanged")
+            new Booleans(
+                $_SESSION === []
+            )->assertTrue("All session entries are removed"),
+            new Booleans(
+                $this->object->isStarted()
+            )->assertTrue("Session remains active"),
+            new Strings(
+                $this->object->cookie()->getID()
+            )->assertEquals($sessionID, "Session ID remains unchanged")
         ];
         $this->object->set("after_clear", "usable");
-        $results[] = new Strings($this->object->get("after_clear"))->assertEquals("usable", "Session remains writable");
+        $results[] = new Strings(
+            $this->object->get("after_clear")
+        )->assertEquals("usable", "Session remains writable");
         $this->object->remove("after_clear");
         return $results;
     }
-        
-
 }

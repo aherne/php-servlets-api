@@ -2,6 +2,10 @@
 
 namespace Lucinda\STDOUT\Validators;
 
+use Lucinda\STDOUT\Exceptions\PathNotFoundException;
+use Lucinda\STDOUT\Exceptions\MethodNotAllowedException;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
+use Lucinda\STDOUT\Exceptions\Validators\ValidationFailedException;
 use Lucinda\MVC\Facet;
 use Lucinda\MVC\RequestValidator;
 use Lucinda\STDOUT\Application;
@@ -38,12 +42,15 @@ final class ValidatedRequest implements Facet, RequestValidator
     /**
      * Validates routing state and selects the response format
      *
-     * @param Application $application Parsed application, route, and resolver configuration
+     * @param Application $application Parsed application, route, and resolver
+     * configuration
      * @param Request $request Current immutable HTTP request
-     * @throws \Lucinda\STDOUT\PathNotFoundException If no configured route matches the request path
-     * @throws \Lucinda\STDOUT\MethodNotAllowedException If the route rejects the request method
-     * @throws ValidationFailedException If a configured parameter fails validation
-     * @throws \Lucinda\MVC\XmlReader\Exception If the selected format has no resolver
+     * @throws PathNotFoundException If no configured route matches the request
+     * path
+     * @throws MethodNotAllowedException If the route rejects the request method
+     * @throws ValidationFailedException If a configured parameter fails
+     * validation
+     * @throws Exception If the selected format has no resolver
      */
     public function __construct(Application $application, Request $request)
     {

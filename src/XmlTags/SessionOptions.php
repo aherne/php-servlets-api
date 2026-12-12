@@ -3,17 +3,21 @@
 namespace Lucinda\STDOUT\XmlTags;
 
 use Lucinda\MVC\XmlReader\Element;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 
 /**
  * Parses PHP session settings from the XML `session` element
  *
- * String settings are retained verbatim, server lifetimes must be positive integers and cookie lifetimes non-negative,
- * and boolean settings accept only 0 or 1. Every option is nullable so omitted
- * attributes leave the corresponding PHP session setting unchanged.
+ * String settings are retained verbatim, server lifetimes must be positive
+ * integers and cookie lifetimes non-negative, and boolean settings accept only
+ * 0 or 1. Every option is nullable so omitted attributes leave the
+ * corresponding PHP session setting unchanged.
  */
 final class SessionOptions
 {
+    /**
+     * SameSite policy selected for the session or response cookie
+     */
     private ?string $sameSite = null;
 
     /**
@@ -76,12 +80,12 @@ final class SessionOptions
     private function setStringOptions(array $info): void
     {
         $options = [
-            "savePath"=>"save_path",
-            "name"=>"name",
-            "referrerCheck"=>"referrer_check",
-            "handlerFile"=>"handler"
+            "savePath" => "save_path",
+            "name" => "name",
+            "referrerCheck" => "referrer_check",
+            "handlerFile" => "handler"
         ];
-        foreach ($options as $field=>$column) {
+        foreach ($options as $field => $column) {
             if (isset($info[$column])) {
                 $this->$field = $info[$column];
             }
@@ -97,13 +101,23 @@ final class SessionOptions
     private function setIntOptions(array $info): void
     {
         $options = [
-            "expiredTime"=>"expired_time",
-            "expiredOnBrowserClose"=>"expired_on_close"
+            "expiredTime" => "expired_time",
+            "expiredOnBrowserClose" => "expired_on_close"
         ];
-        foreach ($options as $field=>$column) {
+        foreach ($options as $field => $column) {
             if (isset($info[$column])) {
-                if (!preg_match("/^[0-9]+$/D", $info[$column]) || ($column === "expired_time" && (int) $info[$column] === 0)) {
-                    throw new Exception("Field ".$column." must hold a positive integer (expired_on_close also accepts zero)");
+                if (
+                    !preg_match(
+                        "/^[0-9]+$/D",
+                        $info[$column]
+                    ) || ($column === "expired_time"
+                        && (int) $info[$column] === 0)
+                ) {
+                    throw new Exception(
+                        "Field " . $column . " must hold a positive integer " .
+                            "(expired_on_close also " .
+                            "accepts zero)"
+                    );
                 }
                 $this->$field = (int) $info[$column];
             }
@@ -119,14 +133,16 @@ final class SessionOptions
     private function setBooleanOptions(array $info): void
     {
         $options = [
-            "isSecuredByHTTPS"=>"https_only",
-            "isSecuredByHTTPheaders"=>"headers_only",
-            "autoStart"=>"auto_start"
+            "isSecuredByHTTPS" => "https_only",
+            "isSecuredByHTTPheaders" => "headers_only",
+            "autoStart" => "auto_start"
         ];
-        foreach ($options as $field=>$column) {
+        foreach ($options as $field => $column) {
             if (isset($info[$column])) {
-                if ($info[$column]!=1 && $info[$column]!=0) {
-                    throw new Exception("Field ".$column." can only have 1 or 0 value");
+                if ($info[$column] != 1 && $info[$column] != 0) {
+                    throw new Exception(
+                        "Field " . $column . " can only have 1 or 0 value"
+                    );
                 }
                 $this->$field = (bool) $info[$column];
             }
@@ -196,7 +212,8 @@ final class SessionOptions
     /**
      * Gets the referrer substring accepted by PHP session handling
      *
-     * @return string|null Configured substring, or null to retain the PHP default
+     * @return string | null Configured substring, or null to retain the PHP
+     * default
      */
     public function getReferrerCheck(): ?string
     {
@@ -206,7 +223,8 @@ final class SessionOptions
     /**
      * Gets the custom session save handler class
      *
-     * @return string|null Autoloadable class name, or null to use PHP's configured handler
+     * @return string | null Autoloadable class name, or null to use PHP's
+     * configured handler
      */
     public function getHandler(): ?string
     {
@@ -223,7 +241,8 @@ final class SessionOptions
         return $this->autoStart;
     }
     /**
-     * Parses the optional SameSite policy without depending on the security API.
+     * Parses the optional SameSite policy without depending on the security
+     * API.
      *
      * @param array<string,string> $info XML attributes
      * @throws Exception If the policy is unsupported
@@ -241,10 +260,12 @@ final class SessionOptions
 
     /**
      * Gets the configured SameSite policy, or null when omitted.
+     *
+     * @return ?string SameSite policy selected for the session or response
+     * cookie
      */
     public function getSameSite(): ?string
     {
         return $this->sameSite;
     }
-
 }

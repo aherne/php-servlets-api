@@ -2,6 +2,8 @@
 
 namespace Lucinda\STDOUT;
 
+use Lucinda\STDOUT\Exceptions\ControllerContractException;
+use Lucinda\STDOUT\Exceptions\MethodNotAllowedException;
 use Lucinda\MVC\Response\View;
 
 /**
@@ -59,9 +61,10 @@ final class RestfulWrapper
         Restful $controller,
         string $methodName,
         array $callback
-    ): void
-    {
-        if (!method_exists($controller, $methodName) || !is_callable($callback)) {
+    ): void {
+        if (
+            !method_exists($controller, $methodName) || !is_callable($callback)
+        ) {
             throw new MethodNotAllowedException($methodName);
         }
     }
@@ -80,8 +83,7 @@ final class RestfulWrapper
     private function validateNumberOfArguments(
         Restful $controller,
         string $methodName
-    ): void
-    {
+    ): void {
         try {
             $method = new \ReflectionMethod($controller, $methodName);
         } catch (\ReflectionException $error) {
@@ -93,7 +95,8 @@ final class RestfulWrapper
         }
         if ($method->getNumberOfRequiredParameters() > 0) {
             throw new ControllerContractException(
-                $controller::class."::".$methodName."() must not require arguments"
+                $controller::class . "::" . $methodName . "() must not " .
+                    "require arguments"
             );
         }
     }
@@ -111,11 +114,10 @@ final class RestfulWrapper
         Restful $controller,
         string $methodName,
         mixed $result
-    ): void
-    {
+    ): void {
         if ($result !== null && !$result instanceof View) {
             throw new ControllerContractException(
-                $controller::class."::".$methodName.
+                $controller::class . "::" . $methodName .
                 "() must return View or null"
             );
         }

@@ -28,7 +28,8 @@ final class Client
     /**
      * Captures client values from a $_SERVER snapshot
      *
-     * @param array<string,mixed> $server Server values containing REMOTE_ADDR and REMOTE_PORT
+     * @param array<string, mixed> $server Server values containing REMOTE_ADDR
+     * and REMOTE_PORT
      */
     public function __construct(array $server)
     {

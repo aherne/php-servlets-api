@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "lucinda/abstract_mvc",
-            "version": "v3.0.18",
+            "version": "v3.0.23",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aherne/mvc.git",
-                "reference": "faf98911cee8f78b3745b078a603df21e80586d6"
+                "reference": "3e91930e11221f15c64e2cbd84dbf6c043e557a3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aherne/mvc/zipball/faf98911cee8f78b3745b078a603df21e80586d6",
-                "reference": "faf98911cee8f78b3745b078a603df21e80586d6",
+                "url": "https://api.github.com/repos/aherne/mvc/zipball/3e91930e11221f15c64e2cbd84dbf6c043e557a3",
+                "reference": "3e91930e11221f15c64e2cbd84dbf6c043e557a3",
                 "shasum": ""
             },
             "require": {
@@ -30,7 +30,8 @@
             "autoload": {
                 "psr-4": {
                     "Lucinda\\MVC\\": "src/",
-                    "Test\\Lucinda\\MVC\\": "tests/"
+                    "Test\\Lucinda\\MVC\\": "tests/",
+                    "Test\\Lucinda\\MVC\\Support\\": "tests_support/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -52,24 +53,24 @@
             ],
             "support": {
                 "issues": "https://github.com/aherne/mvc/issues",
-                "source": "https://github.com/aherne/mvc/tree/v3.0.18"
+                "source": "https://github.com/aherne/mvc/tree/v3.0.23"
             },
-            "time": "2026-10-20T15:16:59+00:00"
+            "time": "2026-12-12T09:43:45+00:00"
         }
     ],
     "packages-dev": [
         {
             "name": "lucinda/unit-testing",
-            "version": "v2.0.7",
+            "version": "v2.0.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aherne/unit-testing.git",
-                "reference": "c7194bdaf76f84695026afc7571d5a193092808f"
+                "reference": "3f6b5642c6834e2846a2ced1fbcbbed19ede413b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aherne/unit-testing/zipball/c7194bdaf76f84695026afc7571d5a193092808f",
-                "reference": "c7194bdaf76f84695026afc7571d5a193092808f",
+                "url": "https://api.github.com/repos/aherne/unit-testing/zipball/3f6b5642c6834e2846a2ced1fbcbbed19ede413b",
+                "reference": "3f6b5642c6834e2846a2ced1fbcbbed19ede413b",
                 "shasum": ""
             },
             "require": {
@@ -103,9 +104,9 @@
             ],
             "support": {
                 "issues": "https://github.com/aherne/unit-testing/issues",
-                "source": "https://github.com/aherne/unit-testing/tree/v2.0.7"
+                "source": "https://github.com/aherne/unit-testing/tree/v2.0.8"
             },
-            "time": "2026-06-19T07:03:19+00:00"
+            "time": "2026-12-07T15:23:10+00:00"
         }
     ],
     "aliases": [],

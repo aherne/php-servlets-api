@@ -28,16 +28,22 @@ class URITest
 
     public function getPage()
     {
-        return new Strings($this->object->getPage())->assertEquals("user/lucian");
+        return new Strings(
+            $this->object->getPage()
+        )->assertEquals("user/lucian");
     }
 
     public function getQueryString()
     {
-        return new Strings($this->object->getQueryString())->assertEquals("asd=fgh");
+        return new Strings(
+            $this->object->getQueryString()
+        )->assertEquals("asd=fgh");
     }
 
     public function parameters()
     {
-        return new Arrays($this->object->parameters())->assertEquals(["asd" => "fgh"]);
+        return new Arrays(
+            $this->object->parameters()
+        )->assertEquals(["asd" => "fgh"]);
     }
 }

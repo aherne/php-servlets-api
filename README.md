@@ -1,6 +1,9 @@
 # STDOUT MVC API
 
-STDOUT MVC API is a **front-controller runtime** for PHP applications. It captures the current HTTP request, matches it to XML-defined routes, validates its method and parameters, executes lifecycle listeners and a controller, resolves a view, and emits an HTTP response.
+STDOUT MVC API is a **front-controller runtime** for PHP applications. It
+captures the current HTTP request, matches it to XML-defined routes, validates
+its method and parameters, executes lifecycle listeners and a controller,
+resolves a view, and emits an HTTP response.
 
 Its goals are to:
 
@@ -20,6 +23,10 @@ It requires PHP 8.1 or newer and SimpleXML.
 
 ## Basic input and output
 
+
+![HTTP MVC lifecycle.](docs/diagrams/readme-flow.svg)
+
+
 The application supplies:
 
 - a root XML document containing or referencing `application`, `resolvers`, and `routes` elements;
@@ -27,7 +34,8 @@ The application supplies:
 - an `EventScheduler` containing any lifecycle listeners;
 - the standard PHP request superglobals.
 
-`FrontController` owns the request lifecycle. Construct it with the root XML path and scheduler, then call `run()`:
+`FrontController` owns the request lifecycle. Construct it with the root XML
+path and scheduler, then call `run()`:
 
 ```php
 <?php
@@ -57,11 +65,13 @@ For each call, `run()` performs these stages in order:
 7. applies `RESPONSE` body, status, and header transformers;
 8. emits the response and executes `END` listeners.
 
-If a `Lucinda\MVC\TerminationException` is thrown, its embedded response is emitted immediately and the remaining normal stages are skipped.
+If a `Lucinda\MVC\Exceptions\TerminationException` is thrown, its embedded
+response is emitted immediately and the remaining normal stages are skipped.
 
 ## XML configuration
 
-The root document can hold each section directly or reference separate XML files. The fixture-backed split form is:
+The root document can hold each section directly or reference separate XML
+files. The fixture-backed split form is:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -75,11 +85,13 @@ The root document can hold each section directly or reference separate XML files
 </xml>
 ```
 
-Paths in `ref` are resolved by the XML reader supplied by `lucinda/abstract_mvc`.
+Paths in `ref` are resolved by the XML reader supplied by
+`lucinda/abstract_mvc`.
 
 ### Application and resolvers
 
-The `application` element defines the default route and format, view directory, template extension, and application version:
+The `application` element defines the default route and format, view directory,
+template extension, and application version:
 
 ```xml
 <application
@@ -91,9 +103,12 @@ The `application` element defines the default route and format, view directory, 
 />
 ```
 
-An empty request path selects `default_route`. A route without its own `format` uses `default_format`.
+An empty request path selects `default_route`. A route without its own `format`
+uses `default_format`.
 
-Every selected format must have a resolver. HTTP resolvers add required `content_type` and optional `charset` attributes to the base resolver definition:
+Every selected format must have a resolver. HTTP resolvers add required
+`content_type` and optional `charset` attributes to the base resolver
+definition:
 
 ```xml
 <resolvers>
@@ -112,11 +127,13 @@ Every selected format must have a resolver. HTTP resolvers add required `content
 </resolvers>
 ```
 
-Resolver classes implement `Lucinda\MVC\Response\ViewResolver`. The media type and optional charset become the response `Content-Type` header.
+Resolver classes implement `Lucinda\MVC\Response\ViewResolver`. The media type
+and optional charset become the response `Content-Type` header.
 
 ### Routes and parameters
 
-Routes select controllers, optional views and formats, an optional HTTP method, and optional parameter validators:
+Routes select controllers, optional views and formats, an optional HTTP method,
+and optional parameter validators:
 
 ```xml
 <routes>
@@ -147,9 +164,15 @@ Routes select controllers, optional views and formats, an optional HTTP method, 
 </routes>
 ```
 
-Exact route IDs are matched first. Placeholders such as `(name)` match one path segment and expose the captured value through `ValidatedRequest::getPathParameters()`. Path values override request parameters with the same name before validation.
+Exact route IDs are matched first. Placeholders such as `(name)` match one path
+segment and expose the captured value through
+`ValidatedRequest::getPathParameters()`. Path values override request parameters
+with the same name before validation.
 
-Parameter validator classes implement `Lucinda\STDOUT\Validators\ParameterValidator`. They return the validated or transformed value, and return `null` to reject it. Parameters are mandatory unless `mandatory="0"` is configured.
+Parameter validator classes implement
+`Lucinda\STDOUT\Validators\ParameterValidator`. They return the validated or
+transformed value, and return `null` to reject it. Parameters are mandatory
+unless `mandatory="0"` is configured.
 
 ### Sessions and cookies
 
@@ -169,7 +192,9 @@ The optional `session` element maps to PHP session configuration:
 />
 ```
 
-`expired_time` and `expired_on_close` must be positive when present. Boolean values are `0` or `1`. A custom handler is constructed without arguments and registered through `session_set_save_handler()`.
+`expired_time` and `expired_on_close` must be positive when present. Boolean
+values are `0` or `1`. A custom handler is constructed without arguments and
+registered through `session_set_save_handler()`.
 
 The optional `cookies` element supplies defaults used by `Cookies::set()`:
 
@@ -182,13 +207,17 @@ The optional `cookies` element supplies defaults used by `Cookies::set()`:
 />
 ```
 
-Without cookie configuration, created cookies use path `/` and PHP's remaining defaults.
+Without cookie configuration, created cookies use path `/` and PHP's remaining
+defaults.
 
 ## Controllers and views
 
-Controller classes are constructed through facet-aware dependency injection. They may request application information, `Request`, `ValidatedRequest`, `Session`, `Cookies`, or facets published by earlier listeners.
+Controller classes are constructed through facet-aware dependency injection.
+They may request application information, `Request`, `ValidatedRequest`,
+`Session`, `Cookies`, or facets published by earlier listeners.
 
-A conventional view-aware controller implements `Lucinda\MVC\Controller\ViewAware`:
+A conventional view-aware controller implements
+`Lucinda\MVC\Controller\ViewAware`:
 
 ```php
 <?php
@@ -207,7 +236,9 @@ final class UsersController implements ViewAware
 }
 ```
 
-A RESTful controller implements `Lucinda\STDOUT\Restful`. `RestfulWrapper` calls the public method named after the request method; PHP method names are case-insensitive, so conventional lowercase handler names work:
+A RESTful controller implements `Lucinda\STDOUT\Restful`. `RestfulWrapper` calls
+the public method named after the request method; PHP method names are
+case-insensitive, so conventional lowercase handler names work:
 
 ```php
 <?php
@@ -238,13 +269,18 @@ final class UserController implements Restful
 }
 ```
 
-The selected RESTful handler must be public, require no arguments, and return `Lucinda\MVC\Response\View` or `null`. Constructor injection remains available for dependencies.
+The selected RESTful handler must be public, require no arguments, and return
+`Lucinda\MVC\Response\View` or `null`. Constructor injection remains available
+for dependencies.
 
-Controllers without a view contract are run for side effects. When no controller-provided view exists, the base MVC view detector may use the route's configured `view`.
+Controllers without a view contract are run for side effects. When no
+controller-provided view exists, the base MVC view detector may use the route's
+configured `view`.
 
 ## Request and validated state
 
-`Request` captures the current superglobals once during construction. It exposes:
+`Request` captures the current superglobals once during construction. It
+exposes:
 
 - client and receiving-server network information;
 - application-relative URI, raw query string, and parsed query parameters;
@@ -253,17 +289,25 @@ Controllers without a view contract are run for side effects. When no controller
 - method-specific parameters from GET, POST, or parsed PUT/DELETE input;
 - multipart uploads as `Request\UploadedFiles\File` objects.
 
-`ValidatedRequest` is the post-routing view of the request. It exposes the matched route ID, selected response format, raw path parameters, and successful custom validation results.
+`ValidatedRequest` is the post-routing view of the request. It exposes the
+matched route ID, selected response format, raw path parameters, and successful
+custom validation results.
 
-`Session` and `Cookies` are mutable facades over PHP's `$_SESSION` and `$_COOKIE` state. Cookie writes are mirrored into `$_COOKIE` so later code in the same request observes them.
+`Session` and `Cookies` are mutable facades over PHP's `$_SESSION` and
+`$_COOKIE` state. Cookie writes are mirrored into `$_COOKIE` so later code in
+the same request observes them.
 
 ## Lifecycle extensions
 
-The supplied `EventScheduler` controls listener order for `START`, `APPLICATION`, `REQUEST`, `RESPONSE`, and `END`.
+The supplied `EventScheduler` controls listener order for `START`,
+`APPLICATION`, `REQUEST`, `RESPONSE`, and `END`.
 
-Listeners implementing `Lucinda\MVC\EventListener\Faceted` publish one injectable facet. `MultiFaceted` listeners publish several named facets. Other listeners run only for side effects.
+Listeners implementing `Lucinda\MVC\EventListener\Faceted` publish one
+injectable facet. `MultiFaceted` listeners publish several named facets. Other
+listeners run only for side effects.
 
-During `RESPONSE`, listeners can implement one or more response transformer contracts:
+During `RESPONSE`, listeners can implement one or more response transformer
+contracts:
 
 | Contract | Effect |
 | --- | --- |
@@ -275,19 +319,22 @@ Transformations are applied in scheduler order.
 
 ## Exceptions
 
-Configuration, route matching, parameter validation, RESTful dispatch, controller execution, and rendering can fail before a response is emitted:
+Configuration, route matching, parameter validation, RESTful dispatch,
+controller execution, and rendering can fail before a response is emitted:
 
 | Exception | Meaning |
 | --- | --- |
-| `Lucinda\MVC\ConfigurationException` | Required root application or request configuration is unavailable or invalid. |
-| `Lucinda\MVC\XmlReader\Exception` | An XML value, route method, resolver, session option, cookie option, or validator declaration is invalid. |
-| `PathNotFoundException` | No exact or parameterized route matches the requested path. |
-| `MethodNotAllowedException` | A route rejects the request method, or a RESTful controller has no callable handler for it. |
-| `Validators\ValidationFailedException` | A mandatory parameter is absent or its validator returns `null`. |
-| `Request\UploadedFiles\Exception` | PHP reports a multipart upload failure. |
-| `LogicException` | A RESTful handler requires arguments or returns a value other than `View` or `null`. |
+| `Lucinda\MVC\Exceptions\ConfigurationException` | Required root application or request configuration is unavailable or invalid. |
+| `Lucinda\MVC\Exceptions\XmlReader\Exception` | An XML value, route method, resolver, session option, cookie option, or validator declaration is invalid. |
+| `Lucinda\STDOUT\Exceptions\PathNotFoundException` | No exact or parameterized route matches the requested path. |
+| `Lucinda\STDOUT\Exceptions\MethodNotAllowedException` | A route rejects the request method, or a RESTful controller has no callable handler for it. |
+| `Lucinda\STDOUT\Exceptions\Validators\ValidationFailedException` | A mandatory parameter is absent or its validator returns `null`. |
+| `Lucinda\STDOUT\Exceptions\Request\UploadedFiles\Exception` | PHP reports a multipart upload failure. |
+| `Lucinda\STDOUT\Exceptions\ControllerContractException` | A RESTful handler requires arguments or returns a value other than `View` or `null`. |
 
-Applications should map these exceptions at their HTTP boundary according to their own error response policy. A `TerminationException` is different: `FrontController` catches it and emits its attached response.
+Applications should map these exceptions at their HTTP boundary according to
+their own error response policy. A `TerminationException` is different:
+`FrontController` catches it and emits its attached response.
 
 ## Development
 
@@ -298,11 +345,14 @@ composer install
 php test.php
 ```
 
-From Windows, run PHP through WSL:
 
-```powershell
-wsl -d Ubuntu --cd /home/aherne/framework/mvc_http php test.php
-```
+## Test layout
+
+`tests/` mirrors `src/` and contains test classes without docblocks. Documented
+helpers and shared bases live in `tests_support/`. Their Composer namespace is
+`Test\Lucinda\STDOUT\Support`. Static fixtures and runner configuration live in
+`tests_config/`. Except for `test.php`, keep test assets and generated output in
+these three folders.
 
 ## License
 

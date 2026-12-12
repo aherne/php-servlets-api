@@ -1,4 +1,5 @@
 <?php
+
 namespace Test\Lucinda\STDOUT\Validators;
 
 use Lucinda\STDOUT\Validators\FormatValidator;
@@ -11,7 +12,10 @@ class FormatValidatorTest
 
     public function __construct()
     {
-        $this->object = new FormatValidator(TestHelper::application(), "user/(name)");
+        $this->object = new FormatValidator(
+            TestHelper::application(),
+            "user/(name)"
+        );
     }
 
     public function getFormat()

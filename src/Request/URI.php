@@ -32,7 +32,8 @@ final class URI
     /**
      * Parses URI values from a $_SERVER snapshot
      *
-     * @param array<string,mixed> $server Server values containing path and query entries
+     * @param array<string, mixed> $server Server values containing path and
+     * query entries
      */
     public function __construct(array $server)
     {
@@ -49,7 +50,11 @@ final class URI
      */
     private function setContextPath(array $server): void
     {
-        $this->contextPath = str_replace(array($server["DOCUMENT_ROOT"],"/index.php"), "", $server["SCRIPT_FILENAME"]);
+        $this->contextPath = str_replace(
+            array($server["DOCUMENT_ROOT"],"/index.php"),
+            "",
+            $server["SCRIPT_FILENAME"]
+        );
     }
 
     /**
@@ -69,18 +74,27 @@ final class URI
      */
     private function setPage(array $server): void
     {
-        $urlCombined = substr($server["REQUEST_URI"], strlen($this->contextPath));
+        $urlCombined = substr(
+            $server["REQUEST_URI"],
+            strlen($this->contextPath)
+        );
         $questionPosition = strpos($urlCombined, "?");
-        if ($questionPosition!==false) {
+        if ($questionPosition !== false) {
             $urlCombined = substr($urlCombined, 0, $questionPosition);
         }
-        $this->page = (str_starts_with($urlCombined, "/") ? substr($urlCombined, 1) : $urlCombined); // remove trailing slash
+        $this->page = (str_starts_with(
+            $urlCombined,
+            "/"
+        ) ? substr($urlCombined, 1) : $urlCombined);
+        // remove trailing
+        // slash
     }
 
     /**
      * Gets the application-relative requested page
      *
-     * @return string Path without context prefix, leading slash, or query string
+     * @return string Path without context prefix, leading slash, or query
+     * string
      */
     public function getPage(): string
     {
@@ -110,10 +124,11 @@ final class URI
     /**
      * Gets all query parameters or one named value
      *
-     * @param string $name Parameter name, or an empty string for the complete map
+     * @param string $name Parameter name, or an empty string for the complete
+     * map
      * @return mixed Complete parameter map, selected value, or null when absent
      */
-    public function parameters(string $name=""): mixed
+    public function parameters(string $name = ""): mixed
     {
         if (!$name) {
             return $this->parameters;

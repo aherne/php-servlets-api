@@ -28,17 +28,23 @@ class FileTest
 
     public function getName()
     {
-        return new Strings($this->object->getName())->assertEquals("uploaded.txt");
+        return new Strings(
+            $this->object->getName()
+        )->assertEquals("uploaded.txt");
     }
 
     public function getLocation()
     {
-        return new Strings($this->object->getLocation())->assertEquals($this->path);
+        return new Strings(
+            $this->object->getLocation()
+        )->assertEquals($this->path);
     }
 
     public function getContentType()
     {
-        return new Strings($this->object->getContentType())->assertEquals("text/plain");
+        return new Strings(
+            $this->object->getContentType()
+        )->assertEquals("text/plain");
     }
 
     public function getSize()
@@ -48,7 +54,9 @@ class FileTest
 
     public function move()
     {
-        return new Booleans($this->object->move(TestHelper::fixturesPath("moved.txt")))->assertFalse();
+        return new Booleans(
+            $this->object->move(TestHelper::fixturesPath("moved.txt"))
+        )->assertFalse();
     }
 
     public function delete()

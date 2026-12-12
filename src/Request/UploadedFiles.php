@@ -16,7 +16,10 @@ use Lucinda\STDOUT\Request\UploadedFiles\Parser;
 final class UploadedFiles
 {
     /**
-     * @var array<string,mixed> Normalized upload tree preserving form field structure
+     * XML or markup attributes indexed by attribute name
+     *
+     * @var array<string, mixed> Normalized upload tree preserving form field
+     * structure
      */
     protected array $attributes =  array();
 
@@ -28,7 +31,7 @@ final class UploadedFiles
      */
     public function __construct(array $files)
     {
-        if (sizeof($files)==0) {
+        if (sizeof($files) == 0) {
             return;
         }
         $rawArray = $this->makeArray($files);
@@ -89,7 +92,8 @@ final class UploadedFiles
     /**
      * Recursively replaces upload attribute leaves with File objects
      *
-     * @param array<string,mixed> $array Normalized upload subtree or attribute leaf
+     * @param array<string, mixed> $array Normalized upload subtree or attribute
+     * leaf
      * @return array<string,mixed>|File Converted subtree or uploaded file
      * @throws Exception If PHP reports an upload error
      */
@@ -100,10 +104,11 @@ final class UploadedFiles
             if (is_array($v)) {
                 $ret[$k] = $this->makeObjects($v);
             } else {
-                if ($array["error"]!=UPLOAD_ERR_NO_FILE) {
+                if ($array["error"] != UPLOAD_ERR_NO_FILE) {
                     return new File($array);
                 } else {
-                    return []; // having no file uploaded is a non-error situation
+                    return []; // having no file uploaded is a non-error
+                               // situation
                 }
             }
         }
@@ -113,7 +118,8 @@ final class UploadedFiles
     /**
      * Gets the normalized upload tree
      *
-     * @return array<string,mixed> File objects and nested arrays keyed by form field
+     * @return array<string, mixed> File objects and nested arrays keyed by form
+     * field
      */
     public function toArray(): array
     {

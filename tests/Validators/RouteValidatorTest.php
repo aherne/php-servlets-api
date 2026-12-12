@@ -1,4 +1,5 @@
 <?php
+
 namespace Test\Lucinda\STDOUT\Validators;
 
 use Lucinda\STDOUT\Validators\RouteValidator;
@@ -24,12 +25,16 @@ class RouteValidatorTest
 
     public function getUrl()
     {
-        return new Strings($this->object->getUrl())->assertEquals("user/(name)");
+        return new Strings(
+            $this->object->getUrl()
+        )->assertEquals("user/(name)");
     }
 
     public function getPathParameters()
     {
-        return new Arrays($this->object->getPathParameters())->assertEquals(["name" => "lucian"]);
+        return new Arrays(
+            $this->object->getPathParameters()
+        )->assertEquals(["name" => "lucian"]);
     }
 
     public function getValidParameters()

@@ -1,4 +1,5 @@
 <?php
+
 namespace Test\Lucinda\STDOUT;
 
 use Lucinda\UnitTest\Validator\Arrays;
@@ -34,17 +35,23 @@ class RequestTest
 
     public function getClient()
     {
-        return new Objects($this->object->getClient())->assertInstanceOf(\Lucinda\STDOUT\Request\Client::class);
+        return new Objects(
+            $this->object->getClient()
+        )->assertInstanceOf(\Lucinda\STDOUT\Request\Client::class);
     }
 
     public function getServer()
     {
-        return new Objects($this->object->getServer())->assertInstanceOf(\Lucinda\STDOUT\Request\Server::class);
+        return new Objects(
+            $this->object->getServer()
+        )->assertInstanceOf(\Lucinda\STDOUT\Request\Server::class);
     }
 
     public function getURI()
     {
-        return new Objects($this->object->getURI())->assertInstanceOf(\Lucinda\STDOUT\Request\URI::class);
+        return new Objects(
+            $this->object->getURI()
+        )->assertInstanceOf(\Lucinda\STDOUT\Request\URI::class);
     }
 
     public function headers()
@@ -52,30 +59,40 @@ class RequestTest
         $headers = $this->object->headers();
         return [
             (new Arrays($headers))->assertContainsKey("User-Agent"),
-            (new Strings($this->object->headers("User-Agent")))->assertEquals("Lucinda Test Agent"),
+            (new Strings(
+                $this->object->headers("User-Agent")
+            ))->assertEquals("Lucinda Test Agent"),
         ];
     }
 
     public function parameters()
     {
-        return new Strings($this->object->parameters("asd"))->assertEquals("fgh");
+        return new Strings(
+            $this->object->parameters("asd")
+        )->assertEquals("fgh");
     }
 
     public function uploadedFiles()
     {
-        return new Objects($this->object->uploadedFiles("test"))->assertInstanceOf(
+        return new Objects(
+            $this->object->uploadedFiles("test")
+        )->assertInstanceOf(
             \Lucinda\STDOUT\Request\UploadedFiles\File::class
         );
     }
 
     public function getMethod()
     {
-        return new Strings($this->object->getMethod()->value)->assertEquals("GET");
+        return new Strings(
+            $this->object->getMethod()->value
+        )->assertEquals("GET");
     }
 
     public function getProtocol()
     {
-        return new Strings($this->object->getProtocol()->value)->assertEquals("http");
+        return new Strings(
+            $this->object->getProtocol()->value
+        )->assertEquals("http");
     }
 
     public function getInputStream()

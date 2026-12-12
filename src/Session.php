@@ -3,7 +3,7 @@
 namespace Lucinda\STDOUT;
 
 use Lucinda\MVC\Facet;
-use Lucinda\MVC\FacetException;
+use Lucinda\MVC\Exceptions\FacetException;
 use Lucinda\STDOUT\XmlTags\SessionOptions;
 use Lucinda\STDOUT\Session\Cookie;
 
@@ -20,18 +20,20 @@ final class Session implements Facet
     /**
      * Applies optional session configuration and registers its save handler
      *
-     * @param SessionOptions|null $options Parsed settings, or null to leave PHP defaults unchanged
-     * @throws \Throwable If a configured handler cannot be constructed or registered
+     * @param SessionOptions | null $options Parsed settings, or null to leave
+     * PHP defaults unchanged
+     * @throws \Throwable If a configured handler cannot be constructed or
+     * registered
      */
     public function __construct(?SessionOptions $options = null)
     {
-        if ($options==null) {
+        if ($options == null) {
             return;
         }
 
         $settings = $this->getSettings($options);
-        foreach ($settings as $key=>$value) {
-            ini_set("session.".$key, $value);
+        foreach ($settings as $key => $value) {
+            ini_set("session." . $key, $value);
         }
 
         if ($className = $options->getHandler()) {
@@ -51,7 +53,8 @@ final class Session implements Facet
      * which is emitted as integer 1 when enabled.
      *
      * @param SessionOptions $options Parsed session configuration
-     * @return array<string,int|string|bool> Values keyed without the `session.` prefix
+     * @return array<string, int | string | bool> Values keyed without the
+     * `session.` prefix
      */
     private function getSettings(SessionOptions $options): array
     {
@@ -168,7 +171,7 @@ final class Session implements Facet
         if (ini_get("session.use_cookies")) {
             $parameters = session_get_cookie_params();
             unset($parameters["lifetime"]);
-            $parameters["expires"] = time()-60;
+            $parameters["expires"] = time() - 60;
             setcookie(session_name(), "", $parameters);
             unset($_COOKIE[session_name()]);
         }
@@ -188,7 +191,8 @@ final class Session implements Facet
     /**
      * Persists changes and closes the current session
      *
-     * @return bool True when PHP writes and closes the active session successfully
+     * @return bool True when PHP writes and closes the active session
+     * successfully
      */
     public function commit(): bool
     {

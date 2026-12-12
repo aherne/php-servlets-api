@@ -1,4 +1,5 @@
 <?php
+
 namespace Test\Lucinda\STDOUT;
 
 use Lucinda\UnitTest\Validator\Booleans;
@@ -12,7 +13,9 @@ class CookiesTest
     public function __construct()
     {
         $_COOKIE = [];
-        $this->object = new \Lucinda\STDOUT\Cookies(TestHelper::application()->getCookieOptions());
+        $this->object = new \Lucinda\STDOUT\Cookies(
+            TestHelper::application()->getCookieOptions()
+        );
     }
 
     public function set()

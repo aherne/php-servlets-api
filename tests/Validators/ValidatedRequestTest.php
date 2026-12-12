@@ -1,4 +1,5 @@
 <?php
+
 namespace Test\Lucinda\STDOUT\Validators;
 
 use Lucinda\STDOUT\Validators\ValidatedRequest;
@@ -19,12 +20,17 @@ class ValidatedRequestTest
             ]),
             ["page" => "3"]
         );
-        $this->object = new ValidatedRequest(TestHelper::application(), $request);
+        $this->object = new ValidatedRequest(
+            TestHelper::application(),
+            $request
+        );
     }
 
     public function getRoute()
     {
-        return new Strings($this->object->getRoute())->assertEquals("user/(name)");
+        return new Strings(
+            $this->object->getRoute()
+        )->assertEquals("user/(name)");
     }
 
     public function getFormat()
@@ -34,7 +40,9 @@ class ValidatedRequestTest
 
     public function getPathParameters()
     {
-        return new Arrays($this->object->getPathParameters())->assertEquals(["name" => "lucian"]);
+        return new Arrays(
+            $this->object->getPathParameters()
+        )->assertEquals(["name" => "lucian"]);
     }
 
     public function getValidationResults()

@@ -1,4 +1,5 @@
 <?php
+
 namespace Test\Lucinda\STDOUT;
 
 use Lucinda\MVC\EventType;
@@ -19,7 +20,10 @@ class FrontControllerTest
         $scheduler->add(EventType::START, StartTracker::class);
         $scheduler->add(EventType::RESPONSE, BodySuffixTransformer::class);
         $scheduler->add(EventType::END, EndTracker::class);
-        $this->object = new \Lucinda\STDOUT\FrontController(TestHelper::rootXmlPath(), $scheduler);
+        $this->object = new \Lucinda\STDOUT\FrontController(
+            TestHelper::rootXmlPath(),
+            $scheduler
+        );
     }
 
     public function run()

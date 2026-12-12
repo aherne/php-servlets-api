@@ -16,7 +16,11 @@ class SessionOptionsTest
     {
         $this->object = new SessionOptions(
             TestHelper::element(
-                '<session save_path="/tmp" name="TESTSESSID" expired_time="60" expired_on_close="120" https_only="1" headers_only="1" referrer_check="Chrome" handler="SessionHandler" auto_start="1" same_site="Lax"/>'
+                '<session save_path="/tmp" name="TESTSESSID" ' .
+                    'expired_time="60" expired_on_close="120" ' .
+                    'https_only="1" headers_only="1" ' .
+                    'referrer_check="Chrome" handler="SessionHandler" ' .
+                    'auto_start="1" same_site="Lax"/>'
             )
         );
     }
@@ -28,7 +32,9 @@ class SessionOptionsTest
 
     public function getName()
     {
-        return new Strings($this->object->getName())->assertEquals("TESTSESSID");
+        return new Strings(
+            $this->object->getName()
+        )->assertEquals("TESTSESSID");
     }
 
     public function getExpiredTime()
@@ -38,7 +44,9 @@ class SessionOptionsTest
 
     public function getExpiredOnBrowserClose()
     {
-        return new Integers($this->object->getExpiredOnBrowserClose())->assertEquals(120);
+        return new Integers(
+            $this->object->getExpiredOnBrowserClose()
+        )->assertEquals(120);
     }
 
     public function isSecuredByHTTPS()
@@ -48,17 +56,23 @@ class SessionOptionsTest
 
     public function isSecuredByHTTPheaders()
     {
-        return new Booleans($this->object->isSecuredByHTTPheaders())->assertTrue();
+        return new Booleans(
+            $this->object->isSecuredByHTTPheaders()
+        )->assertTrue();
     }
 
     public function getReferrerCheck()
     {
-        return new Strings($this->object->getReferrerCheck())->assertEquals("Chrome");
+        return new Strings(
+            $this->object->getReferrerCheck()
+        )->assertEquals("Chrome");
     }
 
     public function getHandler()
     {
-        return new Strings($this->object->getHandler())->assertEquals("SessionHandler");
+        return new Strings(
+            $this->object->getHandler()
+        )->assertEquals("SessionHandler");
     }
 
     public function isAutoStart()
@@ -69,6 +83,4 @@ class SessionOptionsTest
     {
         return new Strings($this->object->getSameSite())->assertEquals("Lax");
     }
-        
-
 }

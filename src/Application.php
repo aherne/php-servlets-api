@@ -6,7 +6,7 @@ use Lucinda\STDOUT\XmlTags\SessionOptions;
 use Lucinda\STDOUT\XmlTags\CookiesOptions;
 use Lucinda\STDOUT\XmlTags\RouteInfo;
 use Lucinda\STDOUT\XmlTags\ResolverInfo;
-use Lucinda\MVC\ConfigurationException;
+use Lucinda\MVC\Exceptions\ConfigurationException;
 use Lucinda\MVC\XmlTagsLists\ResolversList;
 use Lucinda\MVC\XmlTagsLists\RoutesList;
 
@@ -41,7 +41,8 @@ final class Application extends \Lucinda\MVC\Application
      * Loads the application document and parses HTTP-specific options
      *
      * @param string $xmlFilePath Path to the root XML configuration document
-     * @throws ConfigurationException If the document or required application configuration is invalid
+     * @throws ConfigurationException If the document or required application
+     * configuration is invalid
      */
     public function __construct(string $xmlFilePath)
     {
@@ -76,7 +77,9 @@ final class Application extends \Lucinda\MVC\Application
         if (!$this->reader->hasTag("session")) {
             return; // it is ok not to have this tag
         }
-        $this->sessionOptions = new SessionOptions($this->reader->getTag("session"));
+        $this->sessionOptions = new SessionOptions(
+            $this->reader->getTag("session")
+        );
     }
 
     /**
@@ -87,13 +90,16 @@ final class Application extends \Lucinda\MVC\Application
         if (!$this->reader->hasTag("cookies")) {
             return; // it is ok not to have this tag
         }
-        $this->cookiesOptions = new CookiesOptions($this->reader->getTag("cookies"));
+        $this->cookiesOptions = new CookiesOptions(
+            $this->reader->getTag("cookies")
+        );
     }
 
     /**
      * Gets configured PHP session settings
      *
-     * @return SessionOptions|null Parsed settings, or null when `session` is absent
+     * @return SessionOptions | null Parsed settings, or null when `session` is
+     * absent
      */
     public function getSessionOptions(): ?SessionOptions
     {
@@ -103,7 +109,8 @@ final class Application extends \Lucinda\MVC\Application
     /**
      * Gets defaults applied when response cookies are created
      *
-     * @return CookiesOptions|null Parsed defaults, or null when `cookies` is absent
+     * @return CookiesOptions | null Parsed defaults, or null when `cookies` is
+     * absent
      */
     public function getCookieOptions(): ?CookiesOptions
     {
@@ -113,7 +120,8 @@ final class Application extends \Lucinda\MVC\Application
     /**
      * Gets every configured route for exact and parameterized matching
      *
-     * @return array<string,RouteInfo> Routes keyed by their configured identifiers
+     * @return array<string, RouteInfo> Routes keyed by their configured
+     * identifiers
      */
     public function getAllRoutes(): array
     {

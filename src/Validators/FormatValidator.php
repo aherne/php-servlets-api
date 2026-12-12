@@ -3,7 +3,7 @@
 namespace Lucinda\STDOUT\Validators;
 
 use Lucinda\STDOUT\Application;
-use Lucinda\MVC\XmlReader\Exception;
+use Lucinda\MVC\Exceptions\XmlReader\Exception;
 
 /**
  * Selects and validates the response format for a matched route
@@ -21,20 +21,25 @@ final class FormatValidator
     /**
      * Selects the route format and confirms that it has a resolver
      *
-     * @param Application $application Parsed application and resolver configuration
+     * @param Application $application Parsed application and resolver
+     * configuration
      * @param string $url Previously validated route identifier
      * @throws Exception If the selected format has no configured resolver
      */
     public function __construct(Application $application, string $url)
     {
         $extension = $application->getApplicationInfo()->getDefaultFormat();
-        $route = $application->getRoutes($url); // assumes $url has already been validated
+        $route = $application->getRoutes($url); // assumes $url has already been
+                                                // validated
         if ($route->getFormat()) {
             $extension = $route->getFormat();
         }
 
-        if ($application->getResolvers($extension)===null) {
-            throw new Exception("Format could not be matched to formats.format tag @ XML: ".$extension);
+        if ($application->getResolvers($extension) === null) {
+            throw new Exception(
+                "Format could not be matched to formats.format tag " .
+                    "@ XML: " . $extension
+            );
         }
 
         $this->format = $extension;

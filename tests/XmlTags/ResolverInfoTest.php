@@ -14,18 +14,24 @@ class ResolverInfoTest
     {
         $this->object = new ResolverInfo(
             TestHelper::element(
-                '<resolver format="json" content_type="application/json" class="Test\Lucinda\STDOUT\Support\Resolvers\JsonResolver" charset="UTF-8"/>'
+                '<resolver format="json" content_type="application/' .
+                    'json" class="Test\Lucinda\STDOUT\Support\Resolvers' .
+                    '\JsonResolver" charset="UTF-8"/>'
             )
         );
     }
 
     public function getContentType()
     {
-        return new Strings($this->object->getContentType())->assertEquals("application/json");
+        return new Strings(
+            $this->object->getContentType()
+        )->assertEquals("application/json");
     }
 
     public function getCharacterEncoding()
     {
-        return new Strings($this->object->getCharacterEncoding())->assertEquals("UTF-8");
+        return new Strings(
+            $this->object->getCharacterEncoding()
+        )->assertEquals("UTF-8");
     }
 }
